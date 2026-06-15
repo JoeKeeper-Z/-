@@ -1,0 +1,24 @@
+<!-- 商家卡片组件 -->
+<view class="restaurant-card {{ selected ? 'selected' : '' }} {{ mini ? 'mini' : '' }}" bindtap="onTap">
+  <view class="card-main">
+    <view class="info-section">
+      <text class="name ellipsis">{{ restaurant.name }}</text>
+      <view class="meta-row">
+        <text class="category">{{ restaurant.category }}</text>
+        <text wx:if="{{ restaurant.distance }}" class="distance">{{ formatDistance(restaurant.distance) }}</text>
+      </view>
+      <view class="meta-row secondary">
+        <text wx:if="{{ restaurant.rating }}" class="rating">⭐ {{ restaurant.rating }}</text>
+        <text wx:if="{{ restaurant.pricePerPerson }}" class="price">¥{{ restaurant.pricePerPerson }}/人</text>
+        <text wx:if="{{ !restaurant.isOpen && !mini }}" class="closed">休息中</text>
+      </view>
+      <view wx:if="{{ restaurant.address && !mini }}" class="address ellipsis">
+        📍 {{ restaurant.address }}
+      </view>
+    </view>
+
+    <view class="action-section">
+      <slot name="action"></slot>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,9 @@
+{
+  "name": "searchNearby",
+  "version": "1.0.0",
+  "description": "搜索附近餐饮商家",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~3.0.1"
+  }
+}

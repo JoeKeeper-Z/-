@@ -1,0 +1,9 @@
+{
+  "name": "getRecommendations",
+  "version": "1.0.0",
+  "description": "服务端智能推荐（预留）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~3.0.1"
+  }
+}

@@ -1,0 +1,57 @@
+<view class="container preferences-page">
+  <view class="section-title">搜索偏好</view>
+
+  <view class="form card">
+    <view class="form-item">
+      <text class="label">最大搜索距离</text>
+      <view class="slider-wrap">
+        <slider
+          min="500"
+          max="5000"
+          step="500"
+          value="{{ preferences.maxDistance }}"
+          show-value
+          bindchange="onDistanceChange"
+        />
+        <text class="hint">{{ preferences.maxDistance }} 米</text>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="label">排除品类</text>
+      <view class="tag-list">
+        <view
+          wx:for="{{ categories }}"
+          wx:key="*this"
+          class="tag {{ isExcluded(item) ? 'active' : '' }}"
+          bindtap="onToggleCategory"
+          data-item="{{ item }}"
+        >
+          {{ item }}
+        </view>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="label">辣度偏好</text>
+      <view class="radio-group">
+        <view
+          wx:for="{{ spicyOptions }}"
+          wx:key="value"
+          class="radio {{ preferences.spicyLevel === item.value ? 'active' : '' }}"
+          bindtap="onSpicyChange"
+          data-value="{{ item.value }}"
+        >
+          {{ item.label }}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="danger-zone card">
+    <view class="section-title">数据管理</view>
+    <button class="btn-ghost danger-btn" bindtap="onResetAll">
+      🗑️ 重置所有数据
+    </button>
+  </view>
+</view>

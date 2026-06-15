@@ -1,0 +1,64 @@
+<!-- 首页：定位 + 开始按钮 + 快捷入口 -->
+<view class="container index-page">
+
+  <!-- 定位状态卡片 -->
+  <view class="location-card card">
+    <view class="flex-between">
+      <view class="location-info">
+        <text class="label">当前位置</text>
+        <text class="address ellipsis">{{ locationName || '正在定位...' }}</text>
+      </view>
+      <view class="location-action" bindtap="onRefreshLocation">
+        <text class="icon {{ locating ? 'spin' : '' }}">📍</text>
+        <text class="hint">{{ locating ? '定位中' : '刷新' }}</text>
+      </view>
+    </view>
+    <view wx:if="{{ locationError }}" class="error-hint">
+      <text>定位失败，</text>
+      <text class="link" bindtap="onChooseLocation">手动选择位置</text>
+    </view>
+  </view>
+
+  <!-- 主操作区 -->
+  <view class="hero-section">
+    <view class="mascot">🍜</view>
+    <text class="slogan">每一餐都是小确幸</text>
+    <text class="sub-slogan">附近 {{ preferences.maxDistance }} 米 · 为你精挑细选</text>
+
+    <button class="btn-primary start-btn" bindtap="onStartPick" disabled="{{ locating || loading }}">
+      <text wx:if="{{ !loading }}">🎲 开始随机</text>
+      <text wx:else>搜寻中...</text>
+    </button>
+
+    <view class="mode-toggle" bindtap="onToggleMode">
+      <text class="mode-text">当前模式：{{ mode === 'smart' ? '智能推荐' : (mode === 'surprise' ? '来点不一样的' : '完全随机') }}</text>
+      <text class="mode-icon">▾</text>
+    </view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="quick-actions card">
+    <view class="section-title">快捷入口</view>
+    <view class="action-grid">
+      <view class="action-item" bindtap="goToHistory">
+        <text class="action-icon">📋</text>
+        <text class="action-label">历史记录</text>
+      </view>
+      <view class="action-item" bindtap="goToPreferences">
+        <text class="action-icon">⚙️</text>
+        <text class="action-label">偏好设置</text>
+      </view>
+      <view class="action-item" bindtap="onClearCache">
+        <text class="action-icon">🗑️</text>
+        <text class="action-label">清除缓存</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 今日提示 -->
+  <view wx:if="{{ tipText }}" class="tip-card">
+    <text class="tip-icon">💡</text>
+    <text class="tip-text">{{ tipText }}</text>
+  </view>
+
+</view>

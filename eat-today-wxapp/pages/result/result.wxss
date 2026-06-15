@@ -1,0 +1,97 @@
+/** 结果页样式 */
+
+.result-page {
+  padding-bottom: 48rpx;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 40rpx;
+  padding-top: 16rpx;
+}
+
+.header .title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 12rpx;
+}
+
+.header .subtitle {
+  display: block;
+  font-size: 26rpx;
+  color: var(--text-sub);
+}
+
+.pick-list {
+  margin-bottom: 32rpx;
+}
+
+/* 操作栏 */
+.confirm-bar,
+.action-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20rpx;
+  padding: 0 32rpx;
+}
+
+.confirm-bar .confirm-btn {
+  width: 100%;
+}
+
+.re-roll-btn {
+  width: 100%;
+}
+
+.action-bar button {
+  width: 100%;
+}
+
+/* 恭喜界面 */
+.celebration {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32rpx;
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.celebration-emoji {
+  font-size: 120rpx;
+  margin-bottom: 16rpx;
+  animation: bounce 1s ease infinite;
+}
+
+.celebration-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 32rpx;
+}
+
+.action-list {
+  width: 100%;
+  margin-top: 32rpx;
+}
+
+.action-row {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.action-row button {
+  flex: 1;
+}
+
+.action-list .btn-ghost {
+  width: 100%;
+}

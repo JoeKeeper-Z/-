@@ -1,0 +1,103 @@
+.preferences-page {
+  padding-bottom: 48rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  margin-bottom: 24rpx;
+  color: var(--text-main);
+}
+
+.form {
+  margin-bottom: 32rpx;
+}
+
+.form-item {
+  margin-bottom: 32rpx;
+}
+
+.form-item:last-child {
+  margin-bottom: 0;
+}
+
+.label {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--text-main);
+  margin-bottom: 16rpx;
+}
+
+.slider-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.slider-wrap slider {
+  flex: 1;
+}
+
+.hint {
+  font-size: 24rpx;
+  color: var(--text-hint);
+  text-align: right;
+}
+
+/* 标签选择 */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.tag {
+  display: inline-block;
+  padding: 10rpx 24rpx;
+  border-radius: 32rpx;
+  font-size: 26rpx;
+  color: var(--text-sub);
+  background: var(--bg);
+  border: 2rpx solid var(--border);
+  transition: all 0.2s;
+}
+
+.tag.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+/* 单选 */
+.radio-group {
+  display: flex;
+  gap: 16rpx;
+}
+
+.radio {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  color: var(--text-sub);
+  background: var(--bg);
+  border: 2rpx solid var(--border);
+}
+
+.radio.active {
+  background: var(--secondary);
+  color: #fff;
+  border-color: var(--secondary);
+}
+
+/* 危险操作 */
+.danger-zone {
+  border: 2rpx solid #ffccc7;
+}
+
+.danger-btn {
+  color: #ff4d4f;
+  border-color: #ff4d4f;
+  width: 100%;
+}

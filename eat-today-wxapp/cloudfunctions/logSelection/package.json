@@ -1,0 +1,9 @@
+{
+  "name": "logSelection",
+  "version": "1.0.0",
+  "description": "记录用户选择到云端",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~3.0.1"
+  }
+}

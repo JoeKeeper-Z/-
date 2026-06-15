@@ -1,0 +1,22 @@
+<view class="container history-page">
+  <view class="section-title">最近吃过的</view>
+
+  <view wx:if="{{ history.length > 0 }}" class="history-list">
+    <restaurant-card
+      wx:for="{{ history }}"
+      wx:key="selectedAt"
+      restaurant="{{ item }}"
+      mini="true"
+    />
+  </view>
+
+  <view wx:else class="empty-state">
+    <text class="icon">🍽️</text>
+    <text class="title">还没有历史记录</text>
+    <text class="desc">去首页选一家好吃的吧～</text>
+  </view>
+
+  <view wx:if="{{ history.length > 0 }}" class="clear-bar">
+    <text class="link" bindtap="onClear">清空历史</text>
+  </view>
+</view>

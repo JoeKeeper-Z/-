@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "restaurant-card": "/components/restaurant-card/restaurant-card"
+  },
+  "navigationBarTitleText": "为你推荐"
+}
